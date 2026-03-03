@@ -1,0 +1,114 @@
+<section id="about" class="py-20 bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+      <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+        {{ translate.get('about').title }}
+      </span>
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Text Content -->
+      <div class="space-y-6">
+        <div class="space-y-4">
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            {{ translate.get('about').description1 }}
+          </p>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            {{ translate.get('about').description2 }}
+          </p>
+        </div>
+
+        <!-- Education Info -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md border-l-4 border-blue-600">
+          <div class="flex items-start space-x-4">
+            <div class="flex-shrink-0">
+              <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-gray-900 dark:text-white mb-1">{{ translate.get('about').education }}</h4>
+              <p class="text-gray-700 dark:text-gray-300 font-semibold">{{ translate.get('about').degree }}</p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">{{ translate.get('about').faculty }}</p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">{{ translate.get('about').university }}</p>
+              <p class="text-blue-600 dark:text-blue-400 text-sm font-semibold mt-2">{{ translate.get('about').graduationYear }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Facts -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-1">3+</div>
+            <div class="text-gray-600 dark:text-gray-400 text-sm">{{ translate.get('about').yearsExperience }}</div>
+          </div>
+          <div class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-purple-600 dark:text-purple-400 mb-1">30+</div>
+            <div class="text-gray-600 dark:text-gray-400 text-sm">{{ translate.get('about').projectsDone }}</div>
+          </div>
+          <div class="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/30 dark:to-pink-800/30 rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-pink-600 dark:text-pink-400 mb-1">20+</div>
+            <div class="text-gray-600 dark:text-gray-400 text-sm">{{ translate.get('about').happyClients }}</div>
+          </div>
+          <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-900/30 dark:to-indigo-800/30 rounded-lg p-4 text-center">
+            <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-1">100%</div>
+            <div class="text-gray-600 dark:text-gray-400 text-sm">{{ translate.get('about').commitment }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image/Illustration -->
+      <div class="relative">
+        <div class="relative z-10">
+          <div class="bg-gradient-to-br from-blue-400 to-purple-600 rounded-2xl p-1 shadow-2xl">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8">
+              <div class="space-y-6">
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-900 dark:text-white">{{ translate.get('about').frontendDev }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">{{ translate.get('about').frontendDevDesc }}</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-900 dark:text-white">{{ translate.get('about').uiuxDesign }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">{{ translate.get('about').uiuxDesignDesc }}</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-pink-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-900 dark:text-white">{{ translate.get('about').problemSolving }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">{{ translate.get('about').problemSolvingDesc }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative elements -->
+        <div class="absolute -top-4 -right-4 w-24 h-24 bg-blue-200 dark:bg-blue-900/50 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+        <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-purple-200 dark:bg-purple-900/50 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+      </div>
+    </div>
+  </div>
+</section>

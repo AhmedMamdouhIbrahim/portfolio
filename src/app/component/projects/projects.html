@@ -1,0 +1,260 @@
+<section id="projects" class="py-20 bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+      <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+        {{ translate.get('projects').title }}
+      </span>
+    </h2>
+    <p class="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
+      {{ translate.get('projects').subtitle }}
+    </p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- E-Commerce Project -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border-t-4 border-blue-600">
+        <!-- Video -->
+        <div class="relative bg-gray-900 aspect-video">
+          <video class="w-full h-full object-cover" controls>
+            <source src="videos/E-commerce.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ translate.get('projects').ecommerce.title }}</h3>
+          </div>
+          
+          <ul class="space-y-2 mb-4 text-sm text-gray-700 dark:text-gray-300">
+            <li class="flex items-start space-x-2">
+              <span class="text-blue-600 dark:text-blue-400 mt-1">•</span>
+              <span>{{ translate.get('projects').ecommerce.point1 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-blue-600 dark:text-blue-400 mt-1">•</span>
+              <span>{{ translate.get('projects').ecommerce.point2 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-blue-600 dark:text-blue-400 mt-1">•</span>
+              <span>{{ translate.get('projects').ecommerce.point3 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-blue-600 dark:text-blue-400 mt-1">•</span>
+              <span>{{ translate.get('projects').ecommerce.point4 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-blue-600 dark:text-blue-400 mt-1">•</span>
+              <span>{{ translate.get('projects').ecommerce.point5 }}</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-semibold rounded-lg">Angular</span>
+            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-semibold rounded-lg">REST API</span>
+            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-semibold rounded-lg">Authentication</span>
+            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-semibold rounded-lg">Responsive</span>
+          </div>
+
+          <!-- Live Demo Button -->
+          <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <a href="https://e-commerce-c392.vercel.app/" target="_blank" rel="noopener noreferrer" 
+               class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              <span>{{ translate.get('projects').viewDemo }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weather Forecast Project -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border-t-4 border-purple-600">
+        <!-- Video -->
+        <div class="relative bg-gray-900 aspect-video">
+          <video class="w-full h-full object-cover" controls>
+            <source src="videos/weather.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-purple-700 rounded-lg flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ translate.get('projects').weather.title }}</h3>
+          </div>
+          
+          <ul class="space-y-2 mb-4 text-sm text-gray-700 dark:text-gray-300">
+            <li class="flex items-start space-x-2">
+              <span class="text-purple-600 dark:text-purple-400 mt-1">•</span>
+              <span>{{ translate.get('projects').weather.point1 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-purple-600 dark:text-purple-400 mt-1">•</span>
+              <span>{{ translate.get('projects').weather.point2 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-purple-600 dark:text-purple-400 mt-1">•</span>
+              <span>{{ translate.get('projects').weather.point3 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-purple-600 dark:text-purple-400 mt-1">•</span>
+              <span>{{ translate.get('projects').weather.point4 }}</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-semibold rounded-lg">Weather API</span>
+            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-semibold rounded-lg">Reactive</span>
+            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-semibold rounded-lg">REST API</span>
+            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-semibold rounded-lg">Bootstrap CSS</span>
+          </div>
+
+          <!-- Live Demo Button -->
+          <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <a href="https://ahmedmamdouhibrahim.github.io/weather-site/" target="_blank" rel="noopener noreferrer" 
+               class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              <span>{{ translate.get('projects').viewDemo }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Recipes Project -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border-t-4 border-pink-600">
+        <!-- Video -->
+        <div class="relative bg-gray-900 aspect-video">
+          <video class="w-full h-full object-cover" controls>
+            <source src="videos/food website.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-pink-600 to-pink-700 rounded-lg flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ translate.get('projects').recipes.title }}</h3>
+          </div>
+          
+          <ul class="space-y-2 mb-4 text-sm text-gray-700 dark:text-gray-300">
+            <li class="flex items-start space-x-2">
+              <span class="text-pink-600 dark:text-pink-400 mt-1">•</span>
+              <span>{{ translate.get('projects').recipes.point1 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-pink-600 dark:text-pink-400 mt-1">•</span>
+              <span>{{ translate.get('projects').recipes.point2 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-pink-600 dark:text-pink-400 mt-1">•</span>
+              <span>{{ translate.get('projects').recipes.point3 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-pink-600 dark:text-pink-400 mt-1">•</span>
+              <span>{{ translate.get('projects').recipes.point4 }}</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400 text-xs font-semibold rounded-lg">Food API</span>
+            <span class="px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400 text-xs font-semibold rounded-lg">Search & Filter</span>
+            <span class="px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400 text-xs font-semibold rounded-lg">REST API</span>
+            <span class="px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400 text-xs font-semibold rounded-lg">Bootstrap</span>
+          </div>
+
+          <!-- Live Demo Button -->
+          <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <a href="https://ahmedmamdouhibrahim.github.io/food-website/" target="_blank" rel="noopener noreferrer" 
+               class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-pink-600 to-pink-700 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              <span>{{ translate.get('projects').viewDemo }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gaming Portal Project -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border-t-4 border-indigo-600">
+        <!-- Video -->
+        <div class="relative bg-gray-900 aspect-video">
+          <video class="w-full h-full object-cover" controls>
+            <source src="videos/game website.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-lg flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ translate.get('projects').gaming.title }}</h3>
+          </div>
+          
+          <ul class="space-y-2 mb-4 text-sm text-gray-700 dark:text-gray-300">
+            <li class="flex items-start space-x-2">
+              <span class="text-indigo-600 dark:text-indigo-400 mt-1">•</span>
+              <span>{{ translate.get('projects').gaming.point1 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-indigo-600 dark:text-indigo-400 mt-1">•</span>
+              <span>{{ translate.get('projects').gaming.point2 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-indigo-600 dark:text-indigo-400 mt-1">•</span>
+              <span>{{ translate.get('projects').gaming.point3 }}</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-indigo-600 dark:text-indigo-400 mt-1">•</span>
+              <span>{{ translate.get('projects').gaming.point4 }}</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 text-xs font-semibold rounded-lg">Games API</span>
+            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 text-xs font-semibold rounded-lg">Genre Filter</span>
+            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 text-xs font-semibold rounded-lg">REST API</span>
+            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 text-xs font-semibold rounded-lg">Bootstrap CSS</span>
+          </div>
+
+          <!-- Live Demo Button -->
+          <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <a href="https://ahmedmamdouhibrahim.github.io/Games-Website/" target="_blank" rel="noopener noreferrer" 
+               class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              <span>{{ translate.get('projects').viewDemo }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
