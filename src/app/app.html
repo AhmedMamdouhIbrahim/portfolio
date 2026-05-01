@@ -1,38 +1,36 @@
 <app-nav></app-nav>
 
-@defer (on viewport) {
+@defer (on idle) {
   <app-home></app-home>
 } @placeholder {
-  <div class="min-h-screen flex items-center justify-center">
-    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-  </div>
+  <div class="min-h-screen"></div>
 }
 
-@defer (on viewport) {
+@defer (on idle) {
   <app-about></app-about>
 } @placeholder {
   <div class="min-h-screen"></div>
 }
 
-@defer (on viewport) {
+@defer (on idle) {
   <app-skills></app-skills>
 } @placeholder {
   <div class="min-h-screen"></div>
 }
 
-@defer (on viewport) {
+@defer (on idle) {
   <app-experince></app-experince>
 } @placeholder {
   <div class="min-h-screen"></div>
 }
 
-@defer (on viewport) {
+@defer (on idle) {
   <app-projects></app-projects>
 } @placeholder {
   <div class="min-h-screen"></div>
 }
 
-@defer (on viewport) {
+@defer (on idle) {
   <app-footer></app-footer>
 } @placeholder {
   <div class="py-20"></div>

@@ -1,17 +1,610 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
 
-@theme {
-  /* Dark mode configuration */
+/* ============================================
+   CSS VARIABLES - DARK (default) / LIGHT
+   ============================================ */
+:root {
+  --bg-1: #07070e;
+  --bg-2: #0d0d1a;
+  --bg-card: rgba(255,255,255,0.03);
+  --bg-card-hover: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(99,102,241,0.4);
+  --text-1: #f1f5f9;
+  --text-2: #94a3b8;
+  --text-3: #475569;
+  --nav-bg: rgba(7,7,14,0.85);
+  --glow-blue: rgba(99,102,241,0.15);
+  --glow-purple: rgba(168,85,247,0.12);
 }
 
-/* Ensure dark mode works */
-html.dark {
-  color-scheme: dark;
+html.light {
+  --bg-1: #f8f9ff;
+  --bg-2: #f0f2ff;
+  --bg-card: rgba(255,255,255,0.85);
+  --bg-card-hover: rgba(255,255,255,1);
+  --border: rgba(99,102,241,0.12);
+  --border-hover: rgba(99,102,241,0.5);
+  --text-1: #0f172a;
+  --text-2: #334155;
+  --text-3: #64748b;
+  --nav-bg: rgba(248,249,255,0.88);
+  --glow-blue: rgba(99,102,241,0.08);
+  --glow-purple: rgba(168,85,247,0.06);
 }
 
-html.dark body {
-  background-color: #111827;
-  color: #f9fafb;
+/* ============================================
+   BASE
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-1);
+  color: var(--text-1);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   SECTION BASE
+   ============================================ */
+.section-dark {
+  background-color: var(--bg-1);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-alt {
+  background-color: var(--bg-2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid pattern */
+.section-dark::before,
+.section-alt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* ============================================
+   CARD
+   ============================================ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+html.light .card {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+html.light .card:hover {
+  box-shadow: 0 4px 12px rgba(99,102,241,0.12);
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.text-primary   { color: var(--text-1); }
+.text-secondary { color: var(--text-2); }
+.text-muted     { color: var(--text-3); }
+
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   NAV
+   ============================================ */
+.nav-glass {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Dark: subtle glow under nav */
+:root .nav-glass {
+  box-shadow: 0 1px 0 rgba(99,102,241,0.08), 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Light: clean shadow */
+html.light .nav-glass {
+  box-shadow: 0 1px 0 rgba(99,102,241,0.1), 0 2px 12px rgba(0,0,0,0.06);
+}
+
+/* Nav links */
+.nav-link-active {
+  color: #60a5fa;
+  background: rgba(99,102,241,0.1);
+}
+
+.nav-link-inactive {
+  color: var(--text-2);
+}
+
+.nav-link-inactive:hover {
+  color: var(--text-1);
+  background: var(--bg-card);
+}
+
+html.light .nav-link-active {
+  color: #3b82f6;
+  background: rgba(59,130,246,0.08);
+}
+
+html.light .nav-link-inactive {
+  color: #475569;
+}
+
+html.light .nav-link-inactive:hover {
+  color: #0f172a;
+  background: rgba(99,102,241,0.06);
+}
+
+/* Nav button (lang + dark toggle) */
+.nav-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.nav-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-1);
+  background: var(--bg-card-hover);
+}
+
+/* CTA hover */
+.nav-cta:hover {
+  box-shadow: 0 4px 15px rgba(99,102,241,0.35);
+  transform: translateY(-1px);
+}
+
+/* Mobile menu */
+.nav-mobile-menu {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.mobile-link-active {
+  color: #60a5fa;
+  background: rgba(99,102,241,0.08);
+}
+
+.mobile-link-inactive {
+  color: var(--text-2);
+}
+
+.mobile-link-inactive:hover {
+  color: var(--text-1);
+  background: var(--bg-card);
+}
+
+html.light .mobile-link-active {
+  color: #3b82f6;
+  background: rgba(59,130,246,0.07);
+}
+
+html.light .mobile-link-inactive {
+  color: #475569;
+}
+
+html.light .mobile-link-inactive:hover {
+  color: #0f172a;
+  background: rgba(99,102,241,0.05);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+  position: relative;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+}
+
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-outline {
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  border-color: var(--border-hover);
+  color: var(--text-1);
+  background: var(--bg-card);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   BADGE
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid rgba(99,102,241,0.3);
+  background: rgba(99,102,241,0.08);
+  color: #818cf8;
+}
+
+.badge-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #818cf8;
+  animation: pulse-dot 2s infinite;
+}
+
+/* ============================================
+   GLOW ORBS
+   ============================================ */
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.glow-blue  { background: var(--glow-blue); }
+.glow-purple { background: var(--glow-purple); }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Fade up - used on section entry */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Float */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* Spin slow */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Typing cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Slide in from left */
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide in from right */
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale in */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Gradient shift */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   ANIMATION UTILITY CLASSES
+   ============================================ */
+.animate-fade-up    { animation: fadeUp 0.7s ease both; }
+.animate-fade-in    { animation: fadeIn 0.6s ease both; }
+.animate-float      { animation: float 4s ease-in-out infinite; }
+.animate-spin-slow  { animation: spin-slow 10s linear infinite; }
+.animate-slide-left { animation: slideLeft 0.7s ease both; }
+.animate-slide-right{ animation: slideRight 0.7s ease both; }
+.animate-scale-in   { animation: scaleIn 0.6s ease both; }
+
+/* Stagger delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+
+/* ============================================
+   SCROLL-TRIGGERED ANIMATIONS (Intersection Observer)
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================
+   SHIMMER TEXT
+   ============================================ */
+.shimmer-text {
+  background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 40%, #f472b6 60%, #60a5fa 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ============================================
+   PROFILE IMAGE RING
+   ============================================ */
+.profile-ring {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-ring::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  z-index: 0;
+}
+
+.profile-ring > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   SKILL TAG
+   ============================================ */
+.skill-tag {
+  padding: 0.375rem 0.875rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.skill-tag:hover {
+  border-color: var(--border-hover);
+  color: var(--text-1);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   PROJECT CARD
+   ============================================ */
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+}
+
+html.light .project-card:hover {
+  box-shadow: 0 20px 40px rgba(99,102,241,0.15);
+}
+
+html:not(.light) .project-card:hover {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Top shine on hover */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99,102,241,0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.project-card:hover::before { opacity: 1; }
+
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  font-size: 0.9rem;
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+}
+
+.form-input::placeholder { color: var(--text-3); }
+
+.form-input:focus {
+  border-color: rgba(99,102,241,0.5);
+  background: var(--bg-card-hover);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+  border-radius: 3px;
+}
+
+/* ============================================
+   SELECTION
+   ============================================ */
+::selection {
+  background: rgba(99,102,241,0.3);
+  color: var(--text-1);
+}
+
+/* ============================================
+   RTL SUPPORT
+   ============================================ */
+html[lang="ar"] .home-text-content {
+  text-align: right !important;
+}
+
+html[lang="ar"] .home-text-content h1,
+html[lang="ar"] .home-text-content h2 {
+  text-align: right !important;
+}
+
+html[lang="ar"] .animate-slide-left {
+  animation: slideRight 0.7s ease both;
+}
+
+html[lang="ar"] .animate-slide-right {
+  animation: slideLeft 0.7s ease both;
+}
+img, video {
+  content-visibility: auto;
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+/* ============================================
+   PERFORMANCE
+   ============================================ */
+img, video {
+  content-visibility: auto;
+}
+
+.will-change-transform {
+  will-change: transform;
 }

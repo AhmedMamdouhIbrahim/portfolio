@@ -26,7 +26,7 @@ export class TranslationService {
         role: 'Frontend Developer',
         viewProjects: 'View Projects',
         contactMe: 'Contact Me',
-        scrollDown: 'Scroll Down'
+        available: 'Available for work',
       },
       about: {
         title: 'About Me',
@@ -67,7 +67,17 @@ export class TranslationService {
         resp1: 'Developed responsive web applications using Angular',
         resp2: 'Collaborated with team members on technical projects',
         resp3: 'Participated in code reviews and technical discussions',
-        resp4: 'Contributed to community events and workshops'
+        resp4: 'Contributed to community events and workshops',
+        training: 'Training',
+        routeTitle: 'Frontend Angular Training',
+        routeOrg: 'Route Academy',
+        routeDuration: 'Jul 2025 – Feb 2026',
+        routeType: 'Professional Training',
+        routeDesc: 'Completed an intensive Frontend Development training program specializing in Angular framework, covering modern web development practices and real-world project implementation.',
+        routeResp1: 'Built real-world Angular applications from scratch.',
+        routeResp2: 'Learned component-based architecture and Angular best practices.',
+        routeResp3: 'Worked with RxJS, HTTP Client, and Angular routing.',
+        routeResp4: 'Implemented authentication, guards, and lazy loading.'
       },
       projects: {
         title: 'Featured Projects',
@@ -147,7 +157,8 @@ export class TranslationService {
         role: 'مطور واجهات أمامية',
         viewProjects: 'عرض المشاريع',
         contactMe: 'تواصل معي',
-        scrollDown: 'تمرير لأسفل'
+        scrollDown: 'تمرير لأسفل',
+        available: 'متاح للعمل',
       },
       about: {
         title: 'نبذة عني',
@@ -188,7 +199,17 @@ export class TranslationService {
         resp1: 'تطوير تطبيقات ويب متجاوبة باستخدام Angular',
         resp2: 'التعاون مع أعضاء الفريق في المشاريع التقنية',
         resp3: 'المشاركة في مراجعات الكود والنقاشات التقنية',
-        resp4: 'المساهمة في الفعاليات وورش العمل المجتمعية'
+        resp4: 'المساهمة في الفعاليات وورش العمل المجتمعية',
+        training: 'تدريب',
+        routeTitle: 'تدريب فرونت إند Angular',
+        routeOrg: 'Route Academy',
+        routeDuration: 'يوليو 2025 – فبراير 2026',
+        routeType: 'تدريب احترافي',
+        routeDesc: 'أتممت برنامج تدريبي مكثف في تطوير الواجهات الأمامية متخصص في إطار عمل Angular، يغطي ممارسات تطوير الويب الحديثة وتنفيذ مشاريع حقيقية.',
+        routeResp1: 'بناء تطبيقات Angular حقيقية من الصفر.',
+        routeResp2: 'تعلم البنية القائمة على المكونات وأفضل ممارسات Angular.',
+        routeResp3: 'العمل مع RxJS وHTTP Client وتوجيه Angular.',
+        routeResp4: 'تطبيق المصادقة والحراس والتحميل الكسول.'
       },
       projects: {
         title: 'المشاريع المميزة',
@@ -292,6 +313,6 @@ export class TranslationService {
   }
 
   get(section: string): any {
-    return this.translations[this.currentLang][section] || {};
+    return (this.translations as any)[this.currentLang]?.[section] ?? {};
   }
 }

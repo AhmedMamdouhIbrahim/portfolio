@@ -1,134 +1,101 @@
-<nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-md dark:shadow-gray-700/50">
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
+
       <!-- Logo -->
-      <div class="flex-shrink-0">
-        <a (click)="scrollToSection($event, 'home')" 
-           class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent cursor-pointer hover:scale-105 transition-transform duration-300">
-          {{ translate.get('nav').portfolio }}
-        </a>
+      <a (click)="scrollToSection($event, 'home')"
+         class="text-xl font-black cursor-pointer select-none"
+         style="background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+        {{ translate.get('nav').portfolio }}
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-1">
+        @for (item of navItems; track item.id) {
+          <a (click)="scrollToSection($event, item.id)"
+             class="nav-link relative px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition-all duration-200"
+             [class.nav-link-active]="activeSection === item.id"
+             [class.nav-link-inactive]="activeSection !== item.id">
+            {{ item.label }}
+            <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 rounded-full transition-all duration-300"
+                  [class.w-4]="activeSection === item.id"
+                  [class.w-0]="activeSection !== item.id"
+                  style="background:linear-gradient(90deg,#60a5fa,#a78bfa);"></span>
+          </a>
+        }
       </div>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-1">
-        <div class="flex items-center space-x-1">
-          <a (click)="scrollToSection($event, 'home')" 
-             [class]="activeSection === 'home' ? 'px-4 py-2 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-lg font-medium cursor-pointer relative' : 'px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-300 font-medium cursor-pointer relative group'">
-            <span>{{ translate.get('nav').home }}</span>
-            @if (activeSection === 'home') {
-              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-purple-600"></span>
-            } @else {
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-            }
-          </a>
-          <a (click)="scrollToSection($event, 'about')" 
-             [class]="activeSection === 'about' ? 'px-4 py-2 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-lg font-medium cursor-pointer relative' : 'px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-300 font-medium cursor-pointer relative group'">
-            <span>{{ translate.get('nav').about }}</span>
-            @if (activeSection === 'about') {
-              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-purple-600"></span>
-            } @else {
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-            }
-          </a>
-          <a (click)="scrollToSection($event, 'skills')" 
-             [class]="activeSection === 'skills' ? 'px-4 py-2 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-lg font-medium cursor-pointer relative' : 'px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-300 font-medium cursor-pointer relative group'">
-            <span>{{ translate.get('nav').skills }}</span>
-            @if (activeSection === 'skills') {
-              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-purple-600"></span>
-            } @else {
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-            }
-          </a>
-          <a (click)="scrollToSection($event, 'experience')" 
-             [class]="activeSection === 'experience' ? 'px-4 py-2 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-lg font-medium cursor-pointer relative' : 'px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-300 font-medium cursor-pointer relative group'">
-            <span>{{ translate.get('nav').experience }}</span>
-            @if (activeSection === 'experience') {
-              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-purple-600"></span>
-            } @else {
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-            }
-          </a>
-          <a (click)="scrollToSection($event, 'projects')" 
-             [class]="activeSection === 'projects' ? 'px-4 py-2 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-lg font-medium cursor-pointer relative' : 'px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-300 font-medium cursor-pointer relative group'">
-            <span>{{ translate.get('nav').projects }}</span>
-            @if (activeSection === 'projects') {
-              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-purple-600"></span>
-            } @else {
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-            }
-          </a>
-          <a (click)="scrollToSection($event, 'contact')" 
-             [class]="activeSection === 'contact' ? 'px-4 py-2 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-lg font-medium cursor-pointer relative' : 'px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-all duration-300 font-medium cursor-pointer relative group'">
-            <span>{{ translate.get('nav').contact }}</span>
-            @if (activeSection === 'contact') {
-              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-purple-600"></span>
-            } @else {
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-            }
-          </a>
-        </div>
-
-        <!-- Language Toggle -->
-        <div class="flex items-center space-x-2 ml-4">
-          <!-- Language Toggle -->
-          <button (click)="toggleLanguage()" 
-                  class="px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 font-medium text-sm text-gray-700 dark:text-gray-300">
-            {{ currentLanguage === 'en' ? 'AR' : 'EN' }}
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile menu button -->
-      <div class="md:hidden flex items-center space-x-2">
-        <!-- Language Toggle Mobile -->
-        <button (click)="toggleLanguage()" 
-                class="px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 font-medium text-sm text-gray-700 dark:text-gray-300">
+      <!-- Actions -->
+      <div class="hidden md:flex items-center gap-2">
+        <!-- Lang -->
+        <button (click)="toggleLanguage()"
+                class="nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200">
           {{ currentLanguage === 'en' ? 'AR' : 'EN' }}
         </button>
-        
-        <button (click)="toggleMenu()" 
-                class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none transition-colors duration-300">
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            @if (!isMenuOpen) {
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            }
-            @if (isMenuOpen) {
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            }
-          </svg>
+        <!-- Dark Mode -->
+        <button (click)="toggleDarkMode()"
+                class="nav-btn p-2 rounded-lg transition-all duration-200"
+                [title]="isDarkMode ? 'Light mode' : 'Dark mode'">
+          @if (isDarkMode) {
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          } @else {
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          }
+        </button>
+      </div>
+
+      <!-- Mobile Actions -->
+      <div class="md:hidden flex items-center gap-2">
+        <button (click)="toggleLanguage()"
+                class="nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200">
+          {{ currentLanguage === 'en' ? 'AR' : 'EN' }}
+        </button>
+        <button (click)="toggleDarkMode()"
+                class="nav-btn p-2 rounded-lg transition-all duration-200">
+          @if (isDarkMode) {
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          } @else {
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          }
+        </button>
+        <button (click)="toggleMenu()"
+                class="nav-btn p-2 rounded-lg transition-all duration-200">
+          @if (!isMenuOpen) {
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          } @else {
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          }
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Mobile Navigation -->
+  <!-- Mobile Menu -->
   @if (isMenuOpen) {
-    <div class="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 shadow-lg">
-      <div class="px-2 pt-2 pb-3 space-y-1">
-        <a (click)="scrollToSection($event, 'home'); toggleMenu()" 
-           class="block px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 transition-all duration-300 font-medium cursor-pointer">
-          {{ translate.get('nav').home }}
-        </a>
-        <a (click)="scrollToSection($event, 'about'); toggleMenu()" 
-           class="block px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 transition-all duration-300 font-medium cursor-pointer">
-          {{ translate.get('nav').about }}
-        </a>
-        <a (click)="scrollToSection($event, 'skills'); toggleMenu()" 
-           class="block px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 transition-all duration-300 font-medium cursor-pointer">
-          {{ translate.get('nav').skills }}
-        </a>
-        <a (click)="scrollToSection($event, 'experience'); toggleMenu()" 
-           class="block px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 transition-all duration-300 font-medium cursor-pointer">
-          {{ translate.get('nav').experience }}
-        </a>
-        <a (click)="scrollToSection($event, 'projects'); toggleMenu()" 
-           class="block px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 transition-all duration-300 font-medium cursor-pointer">
-          {{ translate.get('nav').projects }}
-        </a>
-        <a (click)="scrollToSection($event, 'contact'); toggleMenu()" 
-           class="block px-4 py-3 mx-2 mt-2 text-center bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300 font-medium cursor-pointer">
-          {{ translate.get('nav').contact }}
-        </a>
+    <div class="md:hidden nav-mobile-menu border-t transition-all duration-300" style="border-color:var(--border);">
+      <div class="px-4 py-3 space-y-1">
+        @for (item of navItems; track item.id) {
+          <a (click)="scrollToSection($event, item.id); toggleMenu()"
+             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium cursor-pointer transition-all duration-200"
+             [class.mobile-link-active]="activeSection === item.id"
+             [class.mobile-link-inactive]="activeSection !== item.id">
+            <span class="w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors duration-200"
+                  [style.background]="activeSection === item.id ? 'linear-gradient(135deg,#60a5fa,#a78bfa)' : 'var(--border)'"></span>
+            {{ item.label }}
+          </a>
+        }
       </div>
     </div>
   }
